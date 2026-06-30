@@ -1,0 +1,18 @@
+[Unit]
+Description=Aliqi subnet 96 Next.js public read-only dashboard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/96-aliqi/public-dashboard-next
+Environment=NODE_ENV=production
+Environment=NEXT_TELEMETRY_DISABLED=1
+Environment=ROUTER_URL=http://127.0.0.1:18080
+ExecStart=/usr/bin/npm run start -- -H 0.0.0.0 -p 18081
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

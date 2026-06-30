@@ -1,0 +1,16 @@
+[Unit]
+Description=Aliqi subnet 96 receipt watcher for 96-3
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/96-aliqi
+Environment=PYTHONPATH=/root/96-aliqi
+ExecStart=/root/96-aliqi/.venv/bin/python -m miner_gpu_control.receipt_watcher --registration run/slot_https_registration_96-3_slots16-23.json --lease-status run/lease_watcher_96-3_slots16-23_status.json --receipt-dir run/receipts --status-path run/receipt_integrity_96-3_slots16-23_status.json --lock-path run/receipt_watcher_96-3_slots16-23.lock --poll-seconds 30
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

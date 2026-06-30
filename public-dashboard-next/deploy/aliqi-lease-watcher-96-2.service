@@ -1,0 +1,16 @@
+[Unit]
+Description=Aliqi subnet 96 lease watcher for 96-2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/96-aliqi
+Environment=PYTHONPATH=/root/96-aliqi
+ExecStart=/root/96-aliqi/.venv/bin/python -m miner_gpu_control.lease_watcher --wallet 96 --hotkey 96-2 --uid 153 --netuid 96 --registration run/slot_https_registration.json --status-path run/lease_watcher_status.json --lock-path run/lease_watcher.lock --slots 7 --model-id QuantTrio/Qwen3.5-9B-AWQ --quant int4 --poll-seconds 300
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
